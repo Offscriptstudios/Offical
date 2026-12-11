@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { SITE_CONFIG } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 import CanvasFallback from "@/components/three/CanvasFallback";
+import CornerColorFlow from "@/components/ui/CornerColorFlow";
 import {
   motion,
   useReducedMotion,
@@ -70,6 +71,9 @@ export default function Hero() {
     >
       {/* Background Subtle Architectural Grid */}
       <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
+
+      {/* 2D Fluid Kinetic Color Flow: Originates in top-right, sweeps to left corner on scroll */}
+      <CornerColorFlow scrollYProgress={scrollYProgress} />
 
       <motion.div
         style={

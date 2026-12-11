@@ -99,7 +99,7 @@ export default function PrivateLoginPage() {
                 autoComplete="username"
                 value={adminId}
                 onChange={(e) => setAdminId(e.target.value)}
-                placeholder="paramjit.offical34@gmail.com"
+                placeholder="admin@offscriptstudios.tech"
                 className="w-full bg-ivory/[0.03] border border-ivory/15 px-3.5 py-2.5 text-sm text-ivory placeholder-ivory/20 focus:outline-none focus:border-acid transition-colors rounded-sm font-sans"
               />
             </div>

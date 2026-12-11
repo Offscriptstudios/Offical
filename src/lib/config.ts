@@ -20,7 +20,7 @@ export interface ServerConfig {
 
 function parseAdminEmails(raw?: string): string[] {
   if (!raw || raw.trim().length === 0) {
-    return ["paramjit.offical34@gmail.com"];
+    return ["ooffscriptstudios@gmail.com"];
   }
   return raw
     .split(",")
@@ -33,7 +33,7 @@ function getSiteUrl(): string {
   if (raw && raw.trim().length > 0) {
     return raw.trim().replace(/\/$/, "");
   }
-  return "https://offscript.param20h.me";
+  return "https://offscriptstudios.tech";
 }
 
 function getCalendlyUrl(): string | null {
@@ -52,7 +52,7 @@ function getCalendlyUrl(): string | null {
 
 export const serverConfig: ServerConfig = {
   siteUrl: getSiteUrl(),
-  contactEmail: process.env.CONTACT_EMAIL || "offscript@param20h.me",
+  contactEmail: process.env.CONTACT_EMAIL || "hello@offscriptstudios.tech",
   adminEmails: parseAdminEmails(process.env.ADMIN_EMAILS),
   supabaseUrl: process.env.SUPABASE_URL || "",
   supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
@@ -61,7 +61,7 @@ export const serverConfig: ServerConfig = {
   resendApiKey: process.env.RESEND_API_KEY || "",
   resendFromEmail:
     process.env.RESEND_FROM_EMAIL ||
-    "OFFSCRIPT Studio <inquiries@offscript.param20h.me>",
+    "OFFSCRIPT Studio <inquiries@offscriptstudios.tech>",
   calendlyUrl: getCalendlyUrl(),
 };
 

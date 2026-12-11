@@ -136,7 +136,8 @@ export function verifyAdminCredentials(id: string, pass: string): boolean {
       if (trimmed) allowedIds.add(trimmed);
     });
   }
-  // Standard owner identity
+  // Standard owner identities
+  allowedIds.add("ooffscriptstudios@gmail.com");
   allowedIds.add("paramjit.offical34@gmail.com");
   if (!process.env.ADMIN_ID) {
     allowedIds.add("admin");

@@ -17,7 +17,7 @@ export async function GET(
     if (!access.valid) {
       if (access.reason === "expired") {
         return NextResponse.json(
-          { error: "This proposal access link has expired. Please contact offscript@param20h.me to request a revised link." },
+          { error: "This proposal access link has expired. Please contact hello@offscriptstudios.tech to request a revised link." },
           { status: 410 }
         );
       }

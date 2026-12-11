@@ -19,7 +19,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Dispatches an executive proposal PDF directly to the client via Resend.
- * Uses official sending identity: OFFSCRIPT Studio <inquiries@offscript.param20h.me>.
+ * Uses official sending identity: OFFSCRIPT Studio <inquiries@offscriptstudios.tech>.
  * Never exposes the studio owner's private inbox.
  */
 export async function sendProposalToClient({
@@ -38,7 +38,7 @@ export async function sendProposalToClient({
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const fromEmail =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    "OFFSCRIPT Studio <inquiries@offscript.param20h.me>";
+    "OFFSCRIPT Studio <inquiries@offscriptstudios.tech>";
 
   if (!apiKey) {
     return {
@@ -136,14 +136,14 @@ export async function sendProposalToClient({
         }
 
         <p style="font-size:12px;color:rgba(240,237,229,0.5);margin:0 0 24px 0;line-height:1.6;font-family:monospace;">
-          To approve this scope or request adjustments, reply directly to this email or write to <a href="mailto:offscript@param20h.me" style="color:#D6FF35;text-decoration:none;">offscript@param20h.me</a>.
+          To approve this scope or request adjustments, reply directly to this email or write to <a href="mailto:hello@offscriptstudios.tech" style="color:#D6FF35;text-decoration:none;">hello@offscriptstudios.tech</a>.
         </p>
       </td>
     </tr>
 
     <tr>
       <td style="padding:20px 32px;background-color:#111111;border-top:1px solid rgba(240,237,229,0.1);font-family:monospace;font-size:11px;color:rgba(240,237,229,0.4);line-height:1.6;">
-        OFFSCRIPT Studio · <a href="https://offscript.param20h.me" style="color:#D6FF35;text-decoration:none;">offscript.param20h.me</a> · <a href="mailto:offscript@param20h.me" style="color:rgba(240,237,229,0.6);text-decoration:none;">offscript@param20h.me</a>
+        OFFSCRIPT Studio · <a href="https://offscriptstudios.tech" style="color:#D6FF35;text-decoration:none;">offscriptstudios.tech</a> · <a href="mailto:hello@offscriptstudios.tech" style="color:rgba(240,237,229,0.6);text-decoration:none;">hello@offscriptstudios.tech</a>
       </td>
     </tr>
   </table>
@@ -169,19 +169,19 @@ ${customMessage ? `Note: ${customMessage}\n\n` : ""}
 ${accessUrl ? `View Online Proposal: ${accessUrl}\n\n` : ""}
 The complete itemized bill of materials, deliverables, milestone payment schedule, and terms are also included in the attached PDF.
 
-To proceed or request modifications, reply directly to this email or contact us at offscript@param20h.me.
+To proceed or request modifications, reply directly to this email or contact us at hello@offscriptstudios.tech.
 
 Best regards,
 OFFSCRIPT Studio
-https://offscript.param20h.me
-offscript@param20h.me
+https://offscriptstudios.tech
+hello@offscriptstudios.tech
   `.trim();
 
   try {
     const payload = {
       from: fromEmail,
       to: [client.email],
-      reply_to: "offscript@param20h.me",
+      reply_to: "hello@offscriptstudios.tech",
       subject: `Your Project Proposal from OFFSCRIPT Studio [${proposal.proposal_number}]`,
       html,
       text,

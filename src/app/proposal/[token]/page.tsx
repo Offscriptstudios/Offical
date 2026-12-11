@@ -84,7 +84,7 @@ export default async function ClientProposalViewerPage({
           </p>
           <div className="pt-4 border-t border-ivory/10 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="mailto:offscript@param20h.me?subject=Inquiry regarding proposal access"
+              href="mailto:hello@offscriptstudios.tech?subject=Inquiry regarding proposal access"
               className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-acid text-obsidian text-xs font-mono font-bold uppercase tracking-wider rounded-sm hover:bg-acid/90 transition-colors w-full sm:w-auto"
             >
               <Mail className="w-3.5 h-3.5" />
@@ -97,10 +97,10 @@ export default async function ClientProposalViewerPage({
         <footer className="max-w-4xl w-full mx-auto text-center border-t border-ivory/10 pt-6 text-[11px] font-mono text-ivory/40">
           <span>Prepared with care by OFFSCRIPT Studio • </span>
           <a
-            href="mailto:offscript@param20h.me"
+            href="mailto:hello@offscriptstudios.tech"
             className="text-ivory/60 hover:text-acid underline transition-colors"
           >
-            offscript@param20h.me
+            hello@offscriptstudios.tech
           </a>
         </footer>
       </div>
@@ -257,11 +257,11 @@ export default async function ClientProposalViewerPage({
           <div className="flex items-center gap-4 text-[11px]">
             <span>Questions or revisions?</span>
             <a
-              href="mailto:offscript@param20h.me"
+              href="mailto:hello@offscriptstudios.tech"
               className="text-acid hover:underline inline-flex items-center gap-1 font-semibold"
             >
               <Mail className="w-3 h-3" />
-              <span>offscript@param20h.me</span>
+              <span>hello@offscriptstudios.tech</span>
             </a>
           </div>
         </div>

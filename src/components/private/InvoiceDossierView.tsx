@@ -928,7 +928,7 @@ export default function InvoiceDossierView({
               <div className="bg-obsidian-light/60 p-3 rounded-sm border border-ivory/10 space-y-1">
                 <div className="flex justify-between">
                   <span className="text-ivory/40">From:</span>
-                  <span className="text-ivory">OFFSCRIPT Studio &lt;inquiries@offscript.param20h.me&gt;</span>
+                  <span className="text-ivory">OFFSCRIPT Studio &lt;inquiries@offscriptstudios.tech&gt;</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-ivory/40">To:</span>

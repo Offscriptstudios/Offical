@@ -20,7 +20,7 @@ function escapeHtml(str: string): string {
 
 /**
  * Dispatches a formal invoice vector PDF directly to the client via Resend.
- * Official sender: OFFSCRIPT Studio <inquiries@offscript.param20h.me>.
+ * Official sender: OFFSCRIPT Studio <inquiries@offscriptstudios.tech>.
  * Never exposes the studio owner's private Gmail.
  */
 export async function sendInvoiceToClient({
@@ -37,7 +37,7 @@ export async function sendInvoiceToClient({
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const fromEmail =
     process.env.RESEND_FROM_EMAIL?.trim() ||
-    "OFFSCRIPT Studio <inquiries@offscript.param20h.me>";
+    "OFFSCRIPT Studio <inquiries@offscriptstudios.tech>";
 
   if (!apiKey) {
     return {
@@ -132,7 +132,7 @@ export async function sendInvoiceToClient({
         </div>
 
         <p style="font-size:13px;color:rgba(240,237,229,0.6);margin:0 0 24px 0;line-height:1.6;">
-          An itemized statement of charges is attached as a PDF to this email. For billing inquiries, reply directly to this email or contact us at <a href="mailto:offscript@param20h.me" style="color:#D6FF35;text-decoration:none;">offscript@param20h.me</a>.
+          An itemized statement of charges is attached as a PDF to this email. For billing inquiries, reply directly to this email or contact us at <a href="mailto:hello@offscriptstudios.tech" style="color:#D6FF35;text-decoration:none;">hello@offscriptstudios.tech</a>.
         </p>
 
         <p style="font-size:13px;color:rgba(240,237,229,0.7);margin:0;line-height:1.6;">
@@ -146,7 +146,7 @@ export async function sendInvoiceToClient({
     <tr>
       <td style="padding:16px 32px;background-color:#0d0d0d;border-top:1px solid rgba(240,237,229,0.08);text-align:center;">
         <p style="font-size:10px;font-family:monospace;color:rgba(240,237,229,0.3);margin:0;">
-          OFFSCRIPT Studio · <a href="https://offscript.param20h.me" style="color:rgba(240,237,229,0.5);text-decoration:none;">offscript.param20h.me</a> · offscript@param20h.me
+          OFFSCRIPT Studio · <a href="https://offscriptstudios.tech" style="color:rgba(240,237,229,0.5);text-decoration:none;">offscriptstudios.tech</a> · hello@offscriptstudios.tech
         </p>
       </td>
     </tr>
@@ -170,19 +170,19 @@ ${customMessage ? `Note: ${customMessage}\n\n` : ""}
 PAYMENT INSTRUCTIONS:
 ${invoice.payment_instructions || "Please reference invoice number in transaction description."}
 
-The itemized PDF statement is attached to this email. For billing queries, reply directly or contact offscript@param20h.me.
+The itemized PDF statement is attached to this email. For billing queries, reply directly or contact hello@offscriptstudios.tech.
 
 Best regards,
 OFFSCRIPT Studio
-https://offscript.param20h.me
-offscript@param20h.me
+https://offscriptstudios.tech
+hello@offscriptstudios.tech
   `.trim();
 
   try {
     const payload = {
       from: fromEmail,
       to: [client.email],
-      reply_to: "offscript@param20h.me",
+      reply_to: "hello@offscriptstudios.tech",
       subject: `Invoice ${invoice.invoice_number} [Balance: ${formattedBalance}] — OFFSCRIPT Studio`,
       html,
       text,

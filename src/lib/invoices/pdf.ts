@@ -362,7 +362,7 @@ export function generateInvoicePDF({
 
   doc.setFontSize(7.5);
   doc.setTextColor(120, 120, 120);
-  doc.text("Official Billing Contact: offscript@param20h.me · Website: https://offscript.param20h.me", margin + 5, y + 20);
+  doc.text("Official Billing Contact: inquiries@offscriptstudios.tech · Website: https://offscriptstudios.tech", margin + 5, y + 20);
 
   // ---------------------------------------------------------------------------
   // 7. FOOTER ACROSS ALL PAGES

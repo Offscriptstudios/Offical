@@ -50,10 +50,10 @@ export default async function ClientPortalPage({
             <p className="text-[11px] font-mono text-[#171717]/50">
               To request a refreshed link, contact:{" "}
               <a
-                href="mailto:offscript@param20h.me"
+                href="mailto:hello@offscriptstudios.tech"
                 className="text-[#171717] font-semibold underline"
               >
-                offscript@param20h.me
+                hello@offscriptstudios.tech
               </a>
             </p>
           </div>
@@ -109,16 +109,16 @@ export default async function ClientPortalPage({
             <div>
               <span className="block text-[10px] text-[#171717]/40 uppercase">Studio Contact</span>
               <a
-                href="mailto:offscript@param20h.me"
+                href="mailto:hello@offscriptstudios.tech"
                 className="font-medium text-[#171717] hover:underline"
               >
-                offscript@param20h.me
+                hello@offscriptstudios.tech
               </a>
             </div>
             <div className="hidden sm:block border-l border-[#171717]/10 h-6" />
             <div>
               <span className="block text-[10px] text-[#171717]/40 uppercase">Domain</span>
-              <span className="font-medium text-[#171717]">offscript.param20h.me</span>
+              <span className="font-medium text-[#171717]">offscriptstudios.tech</span>
             </div>
           </div>
         </header>
@@ -489,8 +489,8 @@ export default async function ClientPortalPage({
           </div>
           <div>
             Direct Inquiries:{" "}
-            <a href="mailto:offscript@param20h.me" className="text-[#171717] underline">
-              offscript@param20h.me
+            <a href="mailto:hello@offscriptstudios.tech" className="text-[#171717] underline">
+              hello@offscriptstudios.tech
             </a>
           </div>
         </footer>

@@ -115,7 +115,7 @@ export async function createProposalAccessToken({
     // Non-fatal activity logging failure
   }
 
-  const siteUrl = process.env.SITE_URL || "https://offscript.param20h.me";
+  const siteUrl = process.env.SITE_URL || "https://offscriptstudios.tech";
   const accessUrl = `${siteUrl.replace(/\/$/, "")}/proposal/${token}`;
 
   return {

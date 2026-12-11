@@ -13,8 +13,15 @@ export function validateOrigin(request: Request): { valid: boolean; reason?: str
   const referer = request.headers.get("referer");
   const host = request.headers.get("host");
 
-  const siteUrl = (process.env.SITE_URL || "https://offscript.param20h.me").trim();
+  const siteUrl = (process.env.SITE_URL || "https://offscriptstudios.tech").trim();
   const allowedOrigins = new Set<string>();
+
+  // Primary Canonical Studio Domain & WWW Alias
+  allowedOrigins.add("https://offscriptstudios.tech");
+  allowedOrigins.add("https://www.offscriptstudios.tech");
+
+  // Transitional Support: Allow requests during DNS/redirect propagation
+  allowedOrigins.add("https://offscript.param20h.me");
 
   if (siteUrl) {
     try {

@@ -559,7 +559,7 @@ export default async function PrivateOverviewPage() {
               <span className="font-semibold">Resend Email Gateway</span>
             </div>
             <div className="text-ivory/40 text-[11px]">
-              Sender: inquiries@offscript.param20h.me
+              Sender: inquiries@offscriptstudios.tech
             </div>
           </div>
 

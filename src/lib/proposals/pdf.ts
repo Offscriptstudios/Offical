@@ -474,7 +474,7 @@ export function generateProposalPDF({
     doc.setFontSize(7.5);
     doc.setTextColor(140, 140, 140);
     doc.text(
-      "OFFSCRIPT Studio · offscript.param20h.me · offscript@param20h.me",
+      "OFFSCRIPT Studio · offscriptstudios.tech · inquiries@offscriptstudios.tech",
       margin,
       pageHeight - 8
     );

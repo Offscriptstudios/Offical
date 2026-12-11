@@ -11,8 +11,8 @@ export const SITE_CONFIG = {
   },
   editorialQuote:
     "Technology should do more than function. It should challenge expectations, solve meaningful problems and create experiences worth remembering.",
-  email: "offscript@param20h.me",
-  url: "https://offscript.param20h.me",
+  email: "hello@offscriptstudios.tech",
+  url: "https://offscriptstudios.tech",
   positioning: "Independent Digital Engineering Studio",
   year: 2026,
 } as const;
