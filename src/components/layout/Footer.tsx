@@ -152,7 +152,6 @@ export default function Footer() {
                   Mandate
                 </span>
                 <p className="text-acid flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-acid rounded-none inline-block shrink-0" />
                   <span>Independent Engineering &amp; Architecture</span>
                 </p>
               </div>

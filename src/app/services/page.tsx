@@ -114,7 +114,6 @@ export default function ServicesPage() {
                     <ul className="space-y-2 font-mono text-xs text-ivory-muted">
                       {service.deliverables.map((del) => (
                         <li key={del} className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 bg-acid inline-block" />
                           <span>{del}</span>
                         </li>
                       ))}

@@ -57,7 +57,6 @@ export default function Process() {
                     <ul className="space-y-1 font-mono text-xs text-ivory">
                       {step.deliverables.map((item) => (
                         <li key={item} className="flex items-center gap-1.5">
-                          <span className="w-1 h-1 bg-acid inline-block" />
                           <span>{item}</span>
                         </li>
                       ))}

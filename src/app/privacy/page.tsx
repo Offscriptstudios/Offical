@@ -37,7 +37,6 @@ export default function PrivacyPage() {
       {/* Policy Effective Banner */}
       <div className="mt-8 p-4 bg-obsidian-surface border border-obsidian-border font-mono text-xs text-ivory-dim flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 bg-acid inline-block" />
           <span>EFFECTIVE DATE: NOVEMBER 2026</span>
         </div>
         <div>

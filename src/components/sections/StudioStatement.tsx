@@ -78,7 +78,6 @@ export default function StudioStatement() {
         {/* Section Header */}
         <MotionWrapper className="mb-10 sm:mb-14">
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 bg-acid border border-obsidian/30 inline-block" />
             <span className="font-mono text-xs uppercase tracking-widest text-obsidian/70 font-semibold">
               Studio Manifesto
             </span>
@@ -129,7 +128,6 @@ export default function StudioStatement() {
 
               <div className="mt-8 pt-4 border-t border-obsidian/10 font-mono text-[10px] text-obsidian/50 uppercase tracking-wider flex items-center justify-between">
                 <span>Core Practice</span>
-                <span className="w-1.5 h-1.5 bg-acid border border-obsidian/30" />
               </div>
             </MotionWrapper>
           ))}

@@ -78,7 +78,6 @@ export default function ServicesPreview() {
                 {/* Dossier Header */}
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-obsidian-border font-mono text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 bg-acid" />
                     <span className="text-ivory font-medium uppercase tracking-wider">{selectedService.title}</span>
                   </div>
                   <span className="text-ivory-dim uppercase tracking-wider text-[11px]">
@@ -128,7 +127,6 @@ export default function ServicesPreview() {
                     <ul className="space-y-1 font-mono text-xs text-ivory-muted">
                       {selectedService.deliverables.map((del) => (
                         <li key={del} className="flex items-center gap-2">
-                          <span className="w-1 h-1 bg-acid inline-block" />
                           <span>{del}</span>
                         </li>
                       ))}

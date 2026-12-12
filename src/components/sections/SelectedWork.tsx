@@ -253,7 +253,6 @@ export default function SelectedWork() {
                 {/* Stage Header Ribbon */}
                 <div className="w-full border-b border-obsidian-border bg-obsidian px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 bg-acid inline-block" />
                     <span className="font-mono text-xs uppercase tracking-wider text-ivory font-medium">
                       Portfolio Exhibition
                     </span>
@@ -289,7 +288,6 @@ export default function SelectedWork() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-obsidian-border font-mono text-xs">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-1.5 h-1.5 bg-acid" />
                           <span className="text-acid font-semibold uppercase tracking-wider">
                             {project.category}
                           </span>
@@ -460,7 +458,6 @@ export default function SelectedWork() {
                 {/* Stage Header Ribbon */}
                 <div className="w-full border-b border-obsidian/15 bg-ivory px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between shrink-0">
                   <div className="flex items-center gap-3">
-                    <span className="w-2 h-2 bg-acid border border-obsidian/40 inline-block" />
                     <span className="font-mono text-xs uppercase tracking-wider text-obsidian font-bold">
                       Gallery Interlude
                     </span>
@@ -518,7 +515,6 @@ export default function SelectedWork() {
                         key={pillar}
                         className="p-4 bg-ivory-pure border border-obsidian/15 flex items-center gap-3 shadow-sm"
                       >
-                        <span className="w-1.5 h-1.5 bg-acid border border-obsidian/30 shrink-0" />
                         <span className="font-mono text-xs text-obsidian font-semibold tracking-wide">
                           {pillar}
                         </span>
@@ -562,7 +558,6 @@ export default function SelectedWork() {
               {/* Stage Header Ribbon */}
               <div className="w-full border-b border-obsidian/15 bg-ivory px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-3">
-                  <span className="w-2 h-2 bg-acid border border-obsidian/40 inline-block" />
                   <span className="font-mono text-xs uppercase tracking-wider text-obsidian font-bold">
                     Exhibition Conclusion
                   </span>

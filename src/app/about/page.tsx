@@ -159,7 +159,6 @@ export default function AboutPage() {
               className="p-8 border border-obsidian-border bg-obsidian-surface hover:border-ivory/30 transition-colors"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span className="w-2 h-2 bg-acid shrink-0 inline-block" />
                 <h3 className="font-display text-xl font-bold text-ivory tracking-tight">
                   {principle.title}
                 </h3>

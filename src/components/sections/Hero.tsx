@@ -87,7 +87,6 @@ export default function Hero() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mb-6 lg:mb-10">
         <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-obsidian-border font-mono text-xs text-ivory-dim tracking-wider">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-acid inline-block" />
             <span className="text-ivory font-medium uppercase">{SITE_CONFIG.positioning}</span>
           </div>
           <div className="text-acid font-medium tracking-widest text-[11px] uppercase">

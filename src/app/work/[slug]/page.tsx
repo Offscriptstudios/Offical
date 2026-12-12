@@ -237,7 +237,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               <ul className="space-y-2.5 font-sans text-xs sm:text-sm text-ivory leading-relaxed">
                 {project.implementedFunctionality.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-acid rounded-none inline-block shrink-0 mt-1.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -253,7 +252,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               <ul className="space-y-2.5 font-sans text-xs sm:text-sm text-ivory-muted leading-relaxed">
                 {project.prototypeBoundaries.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-ivory-dim rounded-none inline-block shrink-0 mt-1.5" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -269,7 +267,6 @@ export default async function ProjectDetailPage({ params }: Props) {
               <ul className="space-y-2.5 font-sans text-xs sm:text-sm text-ivory-dim leading-relaxed">
                 {project.plannedIncrements.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-acid/40 rounded-none inline-block shrink-0 mt-1.5" />
                     <span>{item}</span>
                   </li>
                 ))}

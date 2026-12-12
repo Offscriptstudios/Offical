@@ -115,7 +115,6 @@ export default function CalendlyModal({ isOpen, onClose, triggerRef, url }: Cale
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-obsidian-border bg-obsidian font-mono text-xs">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-acid inline-block" />
             <h2 id="calendly-modal-title" className="text-ivory font-medium uppercase tracking-wider">
               Discovery Consultation — 30 Minutes
             </h2>

@@ -70,7 +70,6 @@ export default function WorkIndex() {
             {/* Top Metadata Ribbon */}
             <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-obsidian-border font-mono text-xs">
               <div className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 bg-acid" />
                 <span className="text-acid uppercase tracking-wider font-semibold">
                   {project.category}
                 </span>
@@ -132,7 +131,6 @@ export default function WorkIndex() {
                   {/* Header */}
                   <div className="flex justify-between items-center font-mono text-[10px] text-ivory-dim border-b border-obsidian-border pb-2 z-10">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 bg-acid rounded-none inline-block" />
                       {project.title}
                     </span>
                     <span className="text-acid">{project.verificationBadge}</span>
