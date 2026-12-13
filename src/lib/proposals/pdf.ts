@@ -475,9 +475,50 @@ export function generateProposalPDF({
   y += splitTerms.length * 3.5 + 10;
 
   // Signature Block (kept together cleanly above footer)
-  checkPageBreak(36);
+  checkPageBreak(40);
   const sigRightX = margin + 96;
   const sigLineW = 78;
+
+  const rawAcceptance =
+    proposal.status === "accepted" &&
+    proposal.metadata &&
+    typeof proposal.metadata === "object" &&
+    "client_acceptance" in proposal.metadata &&
+    proposal.metadata.client_acceptance &&
+    typeof proposal.metadata.client_acceptance === "object"
+      ? (proposal.metadata.client_acceptance as {
+          signerName?: unknown;
+          signerTitle?: unknown;
+          signatureDataUrl?: unknown;
+          acceptedAt?: unknown;
+        })
+      : null;
+
+  const signerName =
+    rawAcceptance && typeof rawAcceptance.signerName === "string"
+      ? rawAcceptance.signerName
+      : null;
+  const signerTitle =
+    rawAcceptance && typeof rawAcceptance.signerTitle === "string"
+      ? rawAcceptance.signerTitle
+      : null;
+  const signatureDataUrl =
+    rawAcceptance &&
+    typeof rawAcceptance.signatureDataUrl === "string" &&
+    rawAcceptance.signatureDataUrl.startsWith("data:image/png;base64,")
+      ? rawAcceptance.signatureDataUrl
+      : null;
+  const acceptedAtRaw =
+    rawAcceptance && typeof rawAcceptance.acceptedAt === "string"
+      ? rawAcceptance.acceptedAt
+      : proposal.accepted_at;
+  const acceptedDateLabel = acceptedAtRaw
+    ? new Date(acceptedAtRaw).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : null;
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
@@ -485,7 +526,21 @@ export function generateProposalPDF({
 
   doc.text("OFFSCRIPT STUDIO", margin, y);
   doc.text("CLIENT ACCEPTANCE", sigRightX, y);
-  y += 14;
+
+  if (signatureDataUrl) {
+    try {
+      doc.addImage(signatureDataUrl, "PNG", sigRightX, y + 2, 48, 12, undefined, "FAST");
+    } catch {
+      // Fallback to typed digital acceptance if image decode fails
+    }
+  } else if (signerName) {
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(11);
+    doc.setTextColor(23, 23, 23);
+    doc.text(signerName, sigRightX, y + 11);
+  }
+
+  y += 15;
 
   doc.setDrawColor(180, 180, 180);
   doc.line(margin, y, margin + sigLineW, y);
@@ -496,7 +551,20 @@ export function generateProposalPDF({
   doc.setFontSize(7);
   doc.setTextColor(120, 120, 120);
   doc.text("Authorized Studio Principal", margin, y);
-  doc.text("Authorized Representative & Date", sigRightX, y);
+
+  if (signerName) {
+    const clientSigLine = [
+      `Digitally signed by ${signerName}`,
+      signerTitle ? signerTitle : null,
+      acceptedDateLabel ? `Accepted ${acceptedDateLabel}` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const splitClientSig = doc.splitTextToSize(clientSigLine, sigLineW) as string[];
+    doc.text(splitClientSig, sigRightX, y);
+  } else {
+    doc.text("Authorized Representative & Date", sigRightX, y);
+  }
 
   // ---------------------------------------------------------------------------
   // FOOTER ON ALL PAGES

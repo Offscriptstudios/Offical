@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Metadata } from "next";
 import { verifyAndRetrieveProposalByToken } from "@/lib/proposals/tokens";
 import { formatCurrency } from "@/lib/proposals/pricing";
+import ProposalAcceptancePanel from "@/components/proposals/ProposalAcceptancePanel";
 import {
   Download,
   ExternalLink,
@@ -108,8 +109,41 @@ export default async function ClientProposalViewerPage({
   }
 
   const { proposal, client } = access;
-  const pdfUrl = `/api/client/proposals/${encodeURIComponent(token)}/pdf`;
-  const downloadUrl = `${pdfUrl}?download=true`;
+  const rawAcceptance =
+    proposal.metadata &&
+    typeof proposal.metadata === "object" &&
+    "client_acceptance" in proposal.metadata &&
+    proposal.metadata.client_acceptance &&
+    typeof proposal.metadata.client_acceptance === "object"
+      ? (proposal.metadata.client_acceptance as {
+          signerName?: unknown;
+          signerTitle?: unknown;
+          acceptedAt?: unknown;
+        })
+      : null;
+
+  const safeAcceptance =
+    rawAcceptance && typeof rawAcceptance.signerName === "string"
+      ? {
+          signerName: rawAcceptance.signerName,
+          signerTitle:
+            typeof rawAcceptance.signerTitle === "string"
+              ? rawAcceptance.signerTitle
+              : null,
+          acceptedAt:
+            typeof rawAcceptance.acceptedAt === "string"
+              ? rawAcceptance.acceptedAt
+              : proposal.accepted_at || proposal.updated_at,
+        }
+      : null;
+
+  const versionParam = proposal.accepted_at
+    ? `?v=${encodeURIComponent(proposal.accepted_at)}`
+    : "";
+  const pdfUrl = `/api/client/proposals/${encodeURIComponent(token)}/pdf${versionParam}`;
+  const downloadUrl = `/api/client/proposals/${encodeURIComponent(token)}/pdf?download=true${
+    proposal.accepted_at ? `&v=${encodeURIComponent(proposal.accepted_at)}` : ""
+  }`;
 
   const createdDate = new Date(proposal.created_at).toLocaleDateString("en-US", {
     year: "numeric",
@@ -222,6 +256,15 @@ export default async function ClientProposalViewerPage({
             </div>
           </div>
         </div>
+
+        {/* Digital Acceptance & Signature Panel */}
+        <ProposalAcceptancePanel
+          token={token}
+          initialStatus={proposal.status}
+          proposalNumber={proposal.proposal_number}
+          defaultSignerName={client.name}
+          initialAcceptance={safeAcceptance}
+        />
 
         {/* Embedded PDF Viewer Box */}
         <div className="flex-1 min-h-[70vh] lg:min-h-[78vh] bg-[#1a1a1a] border border-ivory/15 rounded-sm overflow-hidden relative shadow-2xl flex flex-col">
