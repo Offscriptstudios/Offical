@@ -7,6 +7,8 @@ import { PROJECTS, Project } from "@/content/projects";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
 import ProjectViewTracker from "@/components/analytics/ProjectViewTracker";
+import JsonLd from "@/components/seo/JsonLd";
+import ArchitectureFlow from "@/components/work/ArchitectureFlow";
 import {
   ArrowLeft,
   Terminal,
@@ -73,8 +75,37 @@ export default async function ProjectDetailPage({ params }: Props) {
     notFound();
   }
 
+  const projectUrl = `${SITE_CONFIG.url}/work/${project.slug}`;
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_CONFIG.url}/work` },
+          { "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
+        ],
+      },
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        headline: project.subtitle,
+        description: project.description,
+        url: projectUrl,
+        keywords: project.technologies.join(", "),
+        creator: {
+          "@type": "Organization",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+      },
+    ],
+  };
+
   return (
     <article className="w-full py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <JsonLd data={projectJsonLd} />
       {/* Privacy-Preserving Project View Analytics (No PII) */}
       <ProjectViewTracker slug={project.slug} category={project.category} />
 
@@ -176,6 +207,11 @@ export default async function ProjectDetailPage({ params }: Props) {
           <p className="font-sans text-base sm:text-lg text-ivory-muted/90 leading-relaxed font-light">
             {project.overview}
           </p>
+        </section>
+
+        {/* Interactive 2D System Flow Diagram */}
+        <section aria-label="Interactive System Architecture Flow">
+          <ArchitectureFlow projectSlug={project.slug} variant="full" />
         </section>
 
         {/* Section: Problem Statement vs Engineering Approach */}

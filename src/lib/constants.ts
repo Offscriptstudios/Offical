@@ -3,11 +3,11 @@ export const SITE_CONFIG = {
   legalName: "OFFSCRIPT Studio",
   tagline: "Built different. Engineered properly.",
   statement:
-    "We design, engineer and launch digital products, intelligent systems and experiences built to make an impact.",
+    "OFFSCRIPT Studio builds modern websites, custom software, AI-powered applications, and intelligent business automation solutions for startups and growing businesses.",
   headline: {
-    line1: "WE MAKE",
-    line2: "THE DIGITAL",
-    line3: "UNEXPECTED.",
+    line1: "ENGINEERING",
+    line2: "DIGITAL EXPERIENCES",
+    line3: "BEYOND THE EXPECTED.",
   },
   editorialQuote:
     "Technology should do more than function. It should challenge expectations, solve meaningful problems and create experiences worth remembering.",

@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
 import MotionWrapper from "@/components/motion/MotionWrapper";
+import JsonLd from "@/components/seo/JsonLd";
 import {
   Code2,
   Compass,
@@ -65,8 +66,18 @@ const ENGINEERING_STACK = [
 ];
 
 export default function AboutPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Studio", item: `${SITE_CONFIG.url}/about` },
+    ],
+  };
+
   return (
     <div className="w-full py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Studio Dossier Header */}
       <SectionHeader
         badge="STUDIO DOSSIER"

@@ -23,6 +23,16 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Client Project Portal | OFFSCRIPT Studio",
   description: "Secure client portal for engagement tracking, deliverables, proposals, and commercial invoices.",
+  robots: {
+    index: false,
+    follow: false,
+    noarchive: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default async function ClientPortalPage({

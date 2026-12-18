@@ -77,37 +77,63 @@ export default function StudioStatement() {
       >
         {/* Section Header */}
         <MotionWrapper className="mb-10 sm:mb-14">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between border-b border-obsidian/15 pb-4">
             <span className="font-mono text-xs uppercase tracking-widest text-obsidian/70 font-semibold">
               Studio Manifesto
+            </span>
+            <span className="font-mono text-xs uppercase tracking-widest text-obsidian/50">
+              OFFSCRIPT PHILOSOPHY
             </span>
           </div>
         </MotionWrapper>
 
-        {/* Oversized Editorial Quote */}
-        <MotionWrapper delay={0.1} className="max-w-5xl">
-          <blockquote className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-obsidian leading-[1.14]">
-            “Technology should do{" "}
-            <span className="underline decoration-acid decoration-4 underline-offset-8">
-              more than function
-            </span>
-            . It should{" "}
-            <span className="text-obsidian font-black">challenge expectations</span>, solve{" "}
-            <span className="text-obsidian font-black">meaningful problems</span> and create{" "}
-            <span className="text-obsidian underline decoration-obsidian/30 decoration-2 underline-offset-8">
-              experiences worth remembering
-            </span>
-            .”
-          </blockquote>
-        </MotionWrapper>
+        {/* Editorial Two-Column Philosophy Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Column: Dual Editorial Pillars */}
+          <MotionWrapper delay={0.05} className="lg:col-span-5 space-y-10">
+            <div>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian uppercase leading-[0.98]">
+                Beyond Ordinary.
+              </h2>
+              <p className="mt-4 font-sans text-base text-obsidian/80 leading-relaxed font-light">
+                We believe meaningful work begins with understanding. We interrogate the problem, operational constraints, and user friction before writing a single line of code.
+              </p>
+            </div>
 
-        {/* Supporting Editorial Attribution */}
-        <MotionWrapper delay={0.2} className="mt-8 flex items-center gap-4">
-          <div className="w-12 h-[1px] bg-obsidian/30" />
-          <p className="font-mono text-xs sm:text-sm text-obsidian/60 uppercase tracking-wider">
-            OFFSCRIPT STUDIO — PHILOSOPHY
-          </p>
-        </MotionWrapper>
+            <div className="pt-8 border-t border-obsidian/15">
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-obsidian uppercase leading-[0.98]">
+                Culture of Engineering.
+              </h2>
+              <p className="mt-4 font-sans text-base text-obsidian/80 leading-relaxed font-light">
+                Every system has a purpose. Every interaction has intent. We design and engineer resilient software that solves concrete business problems.
+              </p>
+            </div>
+          </MotionWrapper>
+
+          {/* Right Column: Oversized Editorial Quote */}
+          <MotionWrapper delay={0.12} className="lg:col-span-7 lg:pl-6 lg:border-l lg:border-obsidian/15">
+            <blockquote className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-obsidian leading-[1.12]">
+              “Technology should do{" "}
+              <span className="underline decoration-acid decoration-4 underline-offset-8">
+                more than function
+              </span>
+              . It should{" "}
+              <span className="text-obsidian font-black">challenge expectations</span>, solve{" "}
+              <span className="text-obsidian font-black">meaningful problems</span> and create{" "}
+              <span className="text-obsidian underline decoration-obsidian/30 decoration-2 underline-offset-8">
+                experiences worth remembering
+              </span>
+              .”
+            </blockquote>
+
+            <div className="mt-8 flex items-center gap-4">
+              <div className="w-12 h-[1px] bg-obsidian/30" />
+              <p className="font-mono text-xs sm:text-sm text-obsidian/60 uppercase tracking-wider">
+                BUILD BEYOND THE EXPECTED
+              </p>
+            </div>
+          </MotionWrapper>
+        </div>
 
         {/* 3-Column Studio Tenets Grid */}
         <div className="mt-16 lg:mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pt-12 border-t border-obsidian/15">

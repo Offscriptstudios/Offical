@@ -92,24 +92,67 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: SITE_CONFIG.name,
-  legalName: SITE_CONFIG.legalName,
-  url: SITE_CONFIG.url,
-  logo: `${SITE_CONFIG.url}/icon.svg`,
-  image: `${SITE_CONFIG.url}/opengraph-image`,
-  email: SITE_CONFIG.email,
-  description:
-    "Independent digital engineering studio building high-performance web platforms, autonomous AI systems, and custom software architectures.",
-  serviceType: [
-    "Web Development",
-    "AI & Intelligent Systems",
-    "Backend & Cloud Engineering",
-    "Creative Development",
-    "Automation & Integrations",
-    "Product Engineering",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.url}/#organization`,
+      name: SITE_CONFIG.name,
+      legalName: SITE_CONFIG.legalName,
+      url: SITE_CONFIG.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_CONFIG.url}/icon.svg`,
+      },
+      email: SITE_CONFIG.email,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          email: SITE_CONFIG.email,
+          contactType: "customer service",
+          availableLanguage: ["English", "Hindi", "Punjabi"],
+        },
+        {
+          "@type": "ContactPoint",
+          email: "inquiries@offscriptstudios.tech",
+          contactType: "sales",
+          availableLanguage: ["English"],
+        },
+      ],
+      sameAs: ["https://github.com/Offscriptstudios/Offical"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_CONFIG.url}/#website`,
+      url: SITE_CONFIG.url,
+      name: SITE_CONFIG.name,
+      description:
+        "OFFSCRIPT Studio builds modern websites, custom software, AI-powered applications and intelligent business automation solutions.",
+      publisher: {
+        "@id": `${SITE_CONFIG.url}/#organization`,
+      },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_CONFIG.url}/#service`,
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+      image: `${SITE_CONFIG.url}/opengraph-image`,
+      email: SITE_CONFIG.email,
+      description:
+        "Independent digital engineering studio building modern websites, custom software, AI-powered applications, and intelligent business automation solutions.",
+      serviceType: [
+        "Website Development",
+        "Custom Software Development",
+        "AI Application Development",
+        "Business Process Automation",
+        "Backend & Cloud Engineering",
+        "SaaS Development",
+      ],
+      provider: {
+        "@id": `${SITE_CONFIG.url}/#organization`,
+      },
+    },
   ],
-  sameAs: ["https://github.com/param20h/Offscript"],
 };
 
 export default function RootLayout({

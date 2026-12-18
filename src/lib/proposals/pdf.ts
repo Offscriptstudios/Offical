@@ -146,36 +146,55 @@ export function generateProposalPDF({
   // ---------------------------------------------------------------------------
   // CLIENT & TITLE CARD
   // ---------------------------------------------------------------------------
+  const leftColX = margin + 5;
+  const leftColMaxW = 78;
+  const rightColX = margin + 88;
+  const rightColMaxW = contentWidth - 88 - 5; // 81mm inside card
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  const splitClientName = doc.splitTextToSize(client.name, leftColMaxW) as string[];
+  const splitProposalTitle = doc.splitTextToSize(proposal.title, rightColMaxW) as string[];
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  const splitClientMeta = doc.splitTextToSize(
+    `${client.company_name} · ${client.email}`,
+    leftColMaxW
+  ) as string[];
+  const proposalMetaText = `CURRENCY: ${proposal.currency} · STATUS: ${proposal.status.toUpperCase()}`;
+
+  const leftTextH = 12 + (splitClientName.length - 1) * 4.8 + 5 + splitClientMeta.length * 3.8;
+  const rightTextH = 12 + (splitProposalTitle.length - 1) * 4.8 + 5 + 3.8;
+  const cardHeight = Math.max(24, leftTextH + 3, rightTextH + 3);
+
   doc.setFillColor(245, 243, 238); // Warm Ivory tinted box
-  doc.roundedRect(margin, y, contentWidth, 24, 1.5, 1.5, "F");
+  doc.roundedRect(margin, y, contentWidth, cardHeight, 1.5, 1.5, "F");
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
   doc.setTextColor(100, 100, 100);
-  doc.text("PREPARED FOR:", margin + 5, y + 6);
-  doc.text("PROJECT PROPOSAL:", margin + 95, y + 6);
+  doc.text("PREPARED FOR:", leftColX, y + 6);
+  doc.text("PROJECT PROPOSAL:", rightColX, y + 6);
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(23, 23, 23);
-  doc.text(client.name, margin + 5, y + 12);
-  doc.text(proposal.title, margin + 95, y + 12);
+  doc.text(splitClientName, leftColX, y + 12);
+  doc.text(splitProposalTitle, rightColX, y + 12);
+
+  const leftMetaY = y + 12 + (splitClientName.length - 1) * 4.8 + 5.5;
+  const rightMetaY = y + 12 + (splitProposalTitle.length - 1) * 4.8 + 5.5;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   doc.setTextColor(90, 90, 90);
-  doc.text(
-    `${client.company_name} · ${client.email}`,
-    margin + 5,
-    y + 18
-  );
-  doc.text(
-    `CURRENCY: ${proposal.currency} · STATUS: ${proposal.status.toUpperCase()}`,
-    margin + 95,
-    y + 18
-  );
+  doc.text(splitClientMeta, leftColX, leftMetaY);
+  doc.text(proposalMetaText, rightColX, rightMetaY);
 
-  y += 32;
+  y += cardHeight + 8;
+
+  let sectionNum = 1;
 
   // ---------------------------------------------------------------------------
   // EXECUTIVE SUMMARY
@@ -185,7 +204,7 @@ export function generateProposalPDF({
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.setTextColor(23, 23, 23);
-    doc.text("1. Executive Summary & Overview", margin, y);
+    doc.text(`${sectionNum++}. Executive Summary & Overview`, margin, y);
     y += 5;
 
     doc.setFont("helvetica", "normal");
@@ -206,7 +225,7 @@ export function generateProposalPDF({
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.setTextColor(23, 23, 23);
-    doc.text("2. Technical Architecture & Approach", margin, y);
+    doc.text(`${sectionNum++}. Technical Architecture & Approach`, margin, y);
     y += 5;
 
     if (proposal.problem_statement) {
@@ -254,7 +273,7 @@ export function generateProposalPDF({
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.setTextColor(23, 23, 23);
-    doc.text("3. Key Deliverables & Scope", margin, y);
+    doc.text(`${sectionNum++}. Key Deliverables & Scope`, margin, y);
     y += 6;
 
     deliverables.forEach((del, idx) => {
@@ -298,7 +317,7 @@ export function generateProposalPDF({
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(23, 23, 23);
-  doc.text("4. Commercial Breakdown & Line Items", margin, y);
+  doc.text(`${sectionNum++}. Commercial Breakdown & Line Items`, margin, y);
   y += 6;
 
   // Table Header
@@ -390,24 +409,36 @@ export function generateProposalPDF({
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.setTextColor(23, 23, 23);
-    doc.text("5. Milestone Payment Schedule", margin, y);
+    doc.text(`${sectionNum++}. Milestone Payment Schedule`, margin, y);
     y += 6;
 
     milestones.forEach((m, idx) => {
-      checkPageBreak(10);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      const splitMTitle = doc.splitTextToSize(
+        `Milestone ${idx + 1}: ${m.title}`,
+        62
+      ) as string[];
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      const splitMDue = doc.splitTextToSize(
+        `${m.percentage}% · Due: ${m.due_description || "On completion"}`,
+        72
+      ) as string[];
+
+      const rowHeight = Math.max(splitMTitle.length, splitMDue.length, 1) * 4.2 + 3.5;
+      checkPageBreak(rowHeight);
+
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.setTextColor(30, 30, 30);
-      doc.text(`Milestone ${idx + 1}: ${m.title}`, margin + 2, y);
+      doc.text(splitMTitle, margin + 2, y);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(80, 80, 80);
-      doc.text(
-        `${m.percentage}% · Due: ${m.due_description || "On completion"}`,
-        margin + 80,
-        y
-      );
+      doc.text(splitMDue, margin + 67, y);
 
       doc.setFont("helvetica", "bold");
       doc.setTextColor(23, 23, 23);
@@ -418,7 +449,7 @@ export function generateProposalPDF({
         { align: "right" }
       );
 
-      y += 6;
+      y += rowHeight;
     });
     y += 4;
   }
@@ -430,7 +461,7 @@ export function generateProposalPDF({
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(23, 23, 23);
-  doc.text("6. Terms & Acceptance", margin, y);
+  doc.text(`${sectionNum++}. Terms & Acceptance`, margin, y);
   y += 6;
 
   doc.setFont("helvetica", "normal");
@@ -441,28 +472,99 @@ export function generateProposalPDF({
     "1. Invoices are payable upon receipt of agreed milestones. 2. Code repository access and staging environments are provisioned upon advance deposit confirmation. 3. Scope modifications are managed via written change orders. 4. All intellectual property transfers to client upon final milestone settlement.";
   const splitTerms = doc.splitTextToSize(termsText, contentWidth);
   doc.text(splitTerms, margin, y);
-  y += splitTerms.length * 3.5 + 8;
+  y += splitTerms.length * 3.5 + 10;
 
-  // Signature Block
-  checkPageBreak(30);
+  // Signature Block (kept together cleanly above footer)
+  checkPageBreak(40);
+  const sigRightX = margin + 96;
+  const sigLineW = 78;
+
+  const rawAcceptance =
+    proposal.status === "accepted" &&
+    proposal.metadata &&
+    typeof proposal.metadata === "object" &&
+    "client_acceptance" in proposal.metadata &&
+    proposal.metadata.client_acceptance &&
+    typeof proposal.metadata.client_acceptance === "object"
+      ? (proposal.metadata.client_acceptance as {
+          signerName?: unknown;
+          signerTitle?: unknown;
+          signatureDataUrl?: unknown;
+          acceptedAt?: unknown;
+        })
+      : null;
+
+  const signerName =
+    rawAcceptance && typeof rawAcceptance.signerName === "string"
+      ? rawAcceptance.signerName
+      : null;
+  const signerTitle =
+    rawAcceptance && typeof rawAcceptance.signerTitle === "string"
+      ? rawAcceptance.signerTitle
+      : null;
+  const signatureDataUrl =
+    rawAcceptance &&
+    typeof rawAcceptance.signatureDataUrl === "string" &&
+    rawAcceptance.signatureDataUrl.startsWith("data:image/png;base64,")
+      ? rawAcceptance.signatureDataUrl
+      : null;
+  const acceptedAtRaw =
+    rawAcceptance && typeof rawAcceptance.acceptedAt === "string"
+      ? rawAcceptance.acceptedAt
+      : proposal.accepted_at;
+  const acceptedDateLabel = acceptedAtRaw
+    ? new Date(acceptedAtRaw).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : null;
+
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
   doc.setTextColor(50, 50, 50);
 
   doc.text("OFFSCRIPT STUDIO", margin, y);
-  doc.text("CLIENT ACCEPTANCE", margin + 100, y);
-  y += 12;
+  doc.text("CLIENT ACCEPTANCE", sigRightX, y);
+
+  if (signatureDataUrl) {
+    try {
+      doc.addImage(signatureDataUrl, "PNG", sigRightX, y + 2, 48, 12, undefined, "FAST");
+    } catch {
+      // Fallback to typed digital acceptance if image decode fails
+    }
+  } else if (signerName) {
+    doc.setFont("helvetica", "italic");
+    doc.setFontSize(11);
+    doc.setTextColor(23, 23, 23);
+    doc.text(signerName, sigRightX, y + 11);
+  }
+
+  y += 15;
 
   doc.setDrawColor(180, 180, 180);
-  doc.line(margin, y, margin + 70, y);
-  doc.line(margin + 100, y, margin + 170, y);
-  y += 4;
+  doc.line(margin, y, margin + sigLineW, y);
+  doc.line(sigRightX, y, sigRightX + sigLineW, y);
+  y += 4.5;
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(120, 120, 120);
   doc.text("Authorized Studio Principal", margin, y);
-  doc.text("Authorized Representative & Date", margin + 100, y);
+
+  if (signerName) {
+    const clientSigLine = [
+      `Digitally signed by ${signerName}`,
+      signerTitle ? signerTitle : null,
+      acceptedDateLabel ? `Accepted ${acceptedDateLabel}` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    const splitClientSig = doc.splitTextToSize(clientSigLine, sigLineW) as string[];
+    doc.text(splitClientSig, sigRightX, y);
+  } else {
+    doc.text("Authorized Representative & Date", sigRightX, y);
+  }
 
   // ---------------------------------------------------------------------------
   // FOOTER ON ALL PAGES
