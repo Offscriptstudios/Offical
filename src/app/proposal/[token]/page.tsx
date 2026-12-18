@@ -62,7 +62,7 @@ export default async function ClientProposalViewerPage({
         <header className="max-w-4xl w-full mx-auto flex items-center justify-between border-b border-ivory/10 pb-6">
           <div className="flex items-center gap-3">
             <Image
-              src="/logos/Website — Horizontal (Dark).svg"
+              src="/logos/Website%20%E2%80%94%20Horizontal%20(Dark).svg"
               alt="OFFSCRIPT Studio"
               width={130}
               height={26}
@@ -168,7 +168,7 @@ export default async function ClientProposalViewerPage({
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
               <Image
-                src="/logos/Website — Horizontal (Dark).svg"
+                src="/logos/Website%20%E2%80%94%20Horizontal%20(Dark).svg"
                 alt="OFFSCRIPT Studio"
                 width={130}
                 height={26}

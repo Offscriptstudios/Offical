@@ -58,7 +58,7 @@ export default function Navbar() {
             aria-label={`${SITE_CONFIG.name} Homepage`}
           >
             <Image
-              src="/logos/Website — Horizontal (Dark).svg"
+              src="/logos/Website%20%E2%80%94%20Horizontal%20(Dark).svg"
               alt="OFFSCRIPT Studio"
               width={178}
               height={36}
