@@ -27,12 +27,12 @@ export default function ContactCTA() {
                   Start An Engagement
                 </span>
                 <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-ivory uppercase leading-[0.95]">
-                  <span className="block">HAVE AN IDEA?</span>
-                  <span className="block text-acid">LET&apos;S MAKE IT REAL.</span>
+                  <span className="block">HAVE SOMETHING</span>
+                  <span className="block text-acid">WORTH BUILDING?</span>
                 </h2>
 
                 <p className="mt-6 font-sans text-base sm:text-lg md:text-xl text-ivory-muted max-w-xl font-light leading-relaxed">
-                  Tell us what you&apos;re imagining. We&apos;ll help turn it into something tangible.
+                  Let&apos;s make it real. Share your scope, timeline, or technical bottleneck and work directly with our engineering team.
                 </p>
               </MotionWrapper>
 
@@ -67,15 +67,25 @@ export default function ContactCTA() {
 
             {/* Bottom Direct Inquiries */}
             <div className="mt-12 pt-8 border-t border-obsidian-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-ivory-dim">
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-acid" />
-                <span>Email:</span>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-acid" />
+                  <span>Direct:</span>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    onClick={() => trackEvent("email_contact_clicked", { location: "contact_cta_section" })}
+                    className="text-ivory hover:text-acid underline underline-offset-4 decoration-acid/40 transition-colors"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </span>
+                <span className="text-obsidian-border">|</span>
                 <a
-                  href={`mailto:${SITE_CONFIG.email}`}
+                  href="mailto:inquiries@offscriptstudios.tech"
                   onClick={() => trackEvent("email_contact_clicked", { location: "contact_cta_section" })}
-                  className="text-ivory hover:text-acid underline underline-offset-4 decoration-acid/40 transition-colors"
+                  className="text-ivory-muted hover:text-acid underline underline-offset-4 decoration-acid/40 transition-colors"
                 >
-                  {SITE_CONFIG.email}
+                  inquiries@offscriptstudios.tech
                 </a>
               </div>
 

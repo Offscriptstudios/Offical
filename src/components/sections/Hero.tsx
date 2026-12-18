@@ -105,10 +105,10 @@ export default function Hero() {
             animate="visible"
             className="lg:col-span-7 flex flex-col justify-center z-10"
           >
-            {/* Oversized Headline with Calibrated Breakpoint Scaling */}
+            {/* Oversized Editorial Headline (Real H1 preserved for SEO) */}
             <motion.h1
               variants={itemVariants}
-              className="font-display text-[2.25rem] xs:text-5xl sm:text-6xl md:text-6xl lg:text-[3.65rem] xl:text-[4.5rem] 2xl:text-[5rem] font-bold tracking-tight text-ivory leading-[0.95] uppercase"
+              className="font-display text-[2.4rem] xs:text-5xl sm:text-6xl md:text-[4rem] lg:text-[4.25rem] xl:text-[5rem] 2xl:text-[5.5rem] font-bold tracking-[-0.03em] text-ivory leading-[0.94] uppercase"
             >
               <span className="block">{SITE_CONFIG.headline.line1}</span>
               <span className="block text-ivory">{SITE_CONFIG.headline.line2}</span>
@@ -120,7 +120,7 @@ export default function Hero() {
             {/* Supporting Statement */}
             <motion.p
               variants={itemVariants}
-              className="mt-6 sm:mt-7 font-sans text-base sm:text-lg md:text-xl text-ivory-muted max-w-xl leading-relaxed font-light"
+              className="mt-6 sm:mt-8 font-sans text-base sm:text-lg md:text-xl text-ivory-muted max-w-xl leading-relaxed font-light"
             >
               {SITE_CONFIG.statement}
             </motion.p>
@@ -128,7 +128,7 @@ export default function Hero() {
             {/* CTAs */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 sm:mt-9 flex flex-wrap items-center gap-4"
+              className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4"
             >
               <Button
                 href="/work"
@@ -137,7 +137,7 @@ export default function Hero() {
                 withArrow
                 aria-label="Explore our work"
               >
-                EXPLORE OUR WORK
+                EXPLORE WORK
               </Button>
               <Button
                 href="/contact"

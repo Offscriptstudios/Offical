@@ -8,6 +8,7 @@ import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
 import ProjectViewTracker from "@/components/analytics/ProjectViewTracker";
 import JsonLd from "@/components/seo/JsonLd";
+import ArchitectureFlow from "@/components/work/ArchitectureFlow";
 import {
   ArrowLeft,
   Terminal,
@@ -206,6 +207,11 @@ export default async function ProjectDetailPage({ params }: Props) {
           <p className="font-sans text-base sm:text-lg text-ivory-muted/90 leading-relaxed font-light">
             {project.overview}
           </p>
+        </section>
+
+        {/* Interactive 2D System Flow Diagram */}
+        <section aria-label="Interactive System Architecture Flow">
+          <ArchitectureFlow projectSlug={project.slug} variant="full" />
         </section>
 
         {/* Section: Problem Statement vs Engineering Approach */}

@@ -95,6 +95,35 @@ body::before {
   scrollbar-width: none;
 }
 
+/* Editorial Horizontal Marquee */
+@keyframes offscript-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-offscript-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: offscript-marquee 38s linear infinite;
+}
+
+.marquee-container:hover .animate-offscript-marquee,
+.marquee-container:focus-within .animate-offscript-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-offscript-marquee {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 /* Accessible focus ring */
 :focus-visible {
   outline: 2px solid #D6FF35;

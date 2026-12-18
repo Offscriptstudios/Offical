@@ -2,22 +2,16 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import { PROJECTS, CATEGORIES, Project } from "@/content/projects";
+import { PROJECTS, CATEGORIES } from "@/content/projects";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
 import MotionWrapper from "@/components/motion/MotionWrapper";
+import ArchitectureFlow from "@/components/work/ArchitectureFlow";
 import {
   ArrowUpRight,
-  Terminal,
-  Layers,
-  Cpu,
   ShieldCheck,
-  GitBranch,
-  Database,
-  Zap,
+  Terminal,
   ExternalLink,
-  Calendar,
-  BookOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -122,141 +116,13 @@ export default function WorkIndex() {
                 </div>
               </div>
 
-              {/* Right Column: Distinctive Interactive Schematic Card */}
+              {/* Right Column: Interactive 2D System Flow Blueprint */}
               <div className="lg:col-span-5 flex flex-col h-full">
-                <div className="w-full h-64 sm:h-72 border border-obsidian-border bg-obsidian relative overflow-hidden flex flex-col justify-between p-5 group-hover:border-acid/40 transition-colors">
-                  {/* Subtle Grid */}
-                  <div className="absolute inset-0 bg-grid-pattern opacity-25 pointer-events-none" />
-
-                  {/* Header */}
-                  <div className="flex justify-between items-center font-mono text-[10px] text-ivory-dim border-b border-obsidian-border pb-2 z-10">
-                    <span className="flex items-center gap-1.5">
-                      {project.title}
-                    </span>
-                    <span className="text-acid">{project.verificationBadge}</span>
-                  </div>
-
-                  {/* Project-Specific Custom Topology Diagram */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center py-4">
-                    <div className="w-full max-w-xs space-y-2 font-mono text-[11px]">
-                      {project.slug === "zenithflow" && (
-                        <>
-                          <div className="flex items-center justify-between p-2 border border-obsidian-border bg-obsidian-surface">
-                            <span className="text-ivory-muted flex items-center gap-1.5">
-                              <Terminal className="w-3.5 h-3.5 text-acid" />
-                              Supabase Auth &amp; Session
-                            </span>
-                            <span className="text-acid text-[10px]">Next.js 14</span>
-                          </div>
-                          <div className="flex justify-center text-ivory-dim text-[10px]">
-                            ↓ [HMAC Razorpay Webhook Ingestion]
-                          </div>
-                          <div className="flex items-center justify-between p-2 border border-acid/40 bg-obsidian-surface">
-                            <span className="text-ivory flex items-center gap-1.5 font-medium">
-                              <Database className="w-3.5 h-3.5 text-acid" />
-                              Tenant-Isolated PostgreSQL
-                            </span>
-                            <span className="text-acid text-[10px]">RLS Policies</span>
-                          </div>
-                        </>
-                      )}
-
-                      {project.slug === "vesta-ai" && (
-                        <>
-                          <div className="flex items-center justify-between p-2 border border-obsidian-border bg-obsidian-surface">
-                            <span className="text-ivory-muted flex items-center gap-1.5">
-                              <Layers className="w-3.5 h-3.5 text-acid" />
-                              Enterprise Corpus Ingestion
-                            </span>
-                            <span className="text-acid text-[10px]">pgvector</span>
-                          </div>
-                          <div className="flex justify-center text-ivory-dim text-[10px]">
-                            ↓ [Multi-Agent Evaluator Graph]
-                          </div>
-                          <div className="flex items-center justify-between p-2 border border-acid/40 bg-obsidian-surface">
-                            <span className="text-ivory flex items-center gap-1.5 font-medium">
-                              <Cpu className="w-3.5 h-3.5 text-acid" />
-                              Citation Verification Loop
-                            </span>
-                            <span className="text-acid text-[10px]">Zero Hallucination</span>
-                          </div>
-                        </>
-                      )}
-
-                      {project.slug === "campusiq" && (
-                        <>
-                          <div className="flex items-center justify-between p-2 border border-obsidian-border bg-obsidian-surface">
-                            <span className="text-ivory-muted flex items-center gap-1.5">
-                              <Database className="w-3.5 h-3.5 text-acid" />
-                              Role-Based JWT Ingress
-                            </span>
-                            <span className="text-acid text-[10px]">Auth Guard</span>
-                          </div>
-                          <div className="flex justify-center text-ivory-dim text-[10px]">
-                            ↓ [Atomic Concurrency Lock]
-                          </div>
-                          <div className="flex items-center justify-between p-2 border border-acid/40 bg-obsidian-surface">
-                            <span className="text-ivory flex items-center gap-1.5 font-medium">
-                              <Layers className="w-3.5 h-3.5 text-acid" />
-                              ACID Capacity Reservation
-                            </span>
-                            <span className="text-acid text-[10px]">Sub-10ms Agg</span>
-                          </div>
-                        </>
-                      )}
-
-                      {project.slug === "auto-care-on-wheels" && (
-                        <>
-                          <div className="flex items-center justify-between p-2 border border-obsidian-border bg-obsidian-surface">
-                            <span className="text-ivory-muted flex items-center gap-1.5">
-                              <Calendar className="w-3.5 h-3.5 text-acid" />
-                              Customer Interface &amp; Schedule
-                            </span>
-                            <span className="text-acid text-[10px]">React 18 / Vite</span>
-                          </div>
-                          <div className="flex justify-center text-ivory-dim text-[10px]">
-                            ↓ [Express API &amp; Availability Check]
-                          </div>
-                          <div className="flex items-center justify-between p-2 border border-acid/40 bg-obsidian-surface">
-                            <span className="text-ivory flex items-center gap-1.5 font-medium">
-                              <Database className="w-3.5 h-3.5 text-acid" />
-                              Prisma ORM &amp; MySQL Dispatch
-                            </span>
-                            <span className="text-acid text-[10px]">Hostinger Live</span>
-                          </div>
-                        </>
-                      )}
-
-                      {project.slug === "star-computer-center" && (
-                        <>
-                          <div className="flex items-center justify-between p-2 border border-obsidian-border bg-obsidian-surface">
-                            <span className="text-ivory-muted flex items-center gap-1.5">
-                              <BookOpen className="w-3.5 h-3.5 text-acid" />
-                              Student Interface &amp; Catalog
-                            </span>
-                            <span className="text-acid text-[10px]">React / Tailwind</span>
-                          </div>
-                          <div className="flex justify-center text-ivory-dim text-[10px]">
-                            ↓ [Syllabus Content &amp; Validation]
-                          </div>
-                          <div className="flex items-center justify-between p-2 border border-acid/40 bg-obsidian-surface">
-                            <span className="text-ivory flex items-center gap-1.5 font-medium">
-                              <Cpu className="w-3.5 h-3.5 text-acid" />
-                              Inquiry Submission &amp; Backend API
-                            </span>
-                            <span className="text-acid text-[10px]">Node / Express</span>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Footer */}
-                  <div className="flex justify-between items-center font-mono text-[10px] text-ivory-dim border-t border-obsidian-border pt-2 z-10">
-                    <span>SYSTEM SPECIFICATION</span>
-                    <span className="text-acid">VERIFIED</span>
-                  </div>
-                </div>
+                <ArchitectureFlow
+                  projectSlug={project.slug}
+                  variant="compact"
+                  className="min-h-[16rem] sm:min-h-[18rem]"
+                />
 
                 {/* Case Study & Live Site Action Bar */}
                 <div className="mt-4 flex items-center justify-between gap-4">

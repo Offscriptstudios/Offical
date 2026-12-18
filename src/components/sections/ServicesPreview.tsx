@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { SERVICES, ServiceItem } from "@/content/services";
+import { DEDICATED_SERVICE_PAGES } from "@/content/servicePages";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
@@ -28,6 +29,33 @@ export default function ServicesPreview() {
             VIEW DETAILED SPECS
           </Button>
         </SectionHeader>
+
+        {/* Dedicated Core Service Landing Links (Asymmetric Editorial Strip) */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {DEDICATED_SERVICE_PAGES.map((page, idx) => (
+            <Link
+              key={page.slug}
+              href={`/services/${page.slug}`}
+              className="p-5 border border-obsidian-border bg-obsidian hover:border-acid/60 transition-colors group flex flex-col justify-between"
+            >
+              <div>
+                <span className="font-mono text-[10px] text-acid uppercase tracking-widest block mb-2">
+                  0{idx + 1} / CORE PRACTICE
+                </span>
+                <h3 className="font-display text-lg font-bold text-ivory group-hover:text-acid transition-colors">
+                  {page.serviceName}
+                </h3>
+                <p className="mt-2 font-sans text-xs text-ivory-muted leading-relaxed line-clamp-2">
+                  {page.metaDescription}
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-acid uppercase tracking-wider">
+                <span>View Practice</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
 
         {/* Distinctive Split Editorial Capability Directory */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-12 items-start">

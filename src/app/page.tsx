@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/lib/constants";
 import Hero from "@/components/sections/Hero";
+import PortfolioMarquee from "@/components/sections/PortfolioMarquee";
 import StudioStatement from "@/components/sections/StudioStatement";
 import SelectedWork from "@/components/sections/SelectedWork";
 import ServicesPreview from "@/components/sections/ServicesPreview";
@@ -45,6 +46,7 @@ export default function HomePage() {
   return (
     <div className="w-full">
       <Hero />
+      <PortfolioMarquee />
       <StudioStatement />
       <SelectedWork />
       <ServicesPreview />
