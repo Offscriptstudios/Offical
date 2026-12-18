@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
 import { SERVICES } from "@/content/services";
+import { DEDICATED_SERVICE_PAGES } from "@/content/servicePages";
+import JsonLd from "@/components/seo/JsonLd";
 import SectionHeader from "@/components/ui/SectionHeader";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
@@ -25,14 +27,56 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: `${SITE_CONFIG.url}/services`,
+      },
+    ],
+  };
+
   return (
     <div className="w-full py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       <SectionHeader
         badge="ENGINEERING PRACTICES"
         title="TECHNICAL DISCIPLINES."
         subtitle="End-to-end capabilities designed for founders and engineering teams who demand precision."
         description="Every practice is anchored in strict TypeScript, verifiable test suites, and transparent technical architecture. We operate without junior delegators or bloated management layers."
       />
+
+      {/* Dedicated Service Landing Pages Directory */}
+      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {DEDICATED_SERVICE_PAGES.map((page) => (
+          <Link
+            key={page.slug}
+            href={`/services/${page.slug}`}
+            className="p-5 border border-obsidian-border bg-obsidian-surface hover:border-acid/50 transition-colors group flex flex-col justify-between"
+          >
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-acid block mb-2">
+                Dedicated Practice
+              </span>
+              <h2 className="font-display text-lg font-bold text-ivory group-hover:text-acid transition-colors">
+                {page.serviceName}
+              </h2>
+              <p className="mt-2 font-sans text-xs text-ivory-muted leading-relaxed line-clamp-3">
+                {page.metaDescription}
+              </p>
+            </div>
+            <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] text-acid uppercase tracking-wider">
+              <span>Explore Scope</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </span>
+          </Link>
+        ))}
+      </div>
 
       {/* Services Grid Stream */}
       <div className="space-y-16 mt-16">

@@ -31,6 +31,7 @@ yarn-error.log*
 .data/
 scratch/
 supabase/
+docs/
 *.md
 !AGENTS.md
 !README.md

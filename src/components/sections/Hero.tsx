@@ -98,17 +98,17 @@ export default function Hero() {
       {/* Main Hero Stage: Balanced Split between Headline & 3D Sculpture */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Oversized Typographic Anchor */}
+          {/* Left Column: Oversized Typographic Anchor (immediate visibility for LCP) */}
           <motion.div
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="lg:col-span-7 flex flex-col justify-center z-10"
           >
             {/* Oversized Headline with Calibrated Breakpoint Scaling */}
             <motion.h1
               variants={itemVariants}
-              className="font-display text-[2.5rem] xs:text-5xl sm:text-6xl md:text-7xl lg:text-[4.25rem] xl:text-[5.25rem] 2xl:text-[5.75rem] font-bold tracking-tight text-ivory leading-[0.93] uppercase"
+              className="font-display text-[2.25rem] xs:text-5xl sm:text-6xl md:text-6xl lg:text-[3.65rem] xl:text-[4.5rem] 2xl:text-[5rem] font-bold tracking-tight text-ivory leading-[0.95] uppercase"
             >
               <span className="block">{SITE_CONFIG.headline.line1}</span>
               <span className="block text-ivory">{SITE_CONFIG.headline.line2}</span>

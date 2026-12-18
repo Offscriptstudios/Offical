@@ -5,6 +5,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import Tag from "@/components/ui/Tag";
 import Button from "@/components/ui/Button";
 import MotionWrapper from "@/components/motion/MotionWrapper";
+import JsonLd from "@/components/seo/JsonLd";
 import { Check, ShieldAlert, Plus, Clock, Users, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -125,8 +126,18 @@ const PACKAGES = [
 ];
 
 export default function PackagesPage() {
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Packages", item: `${SITE_CONFIG.url}/packages` },
+    ],
+  };
+
   return (
     <div className="w-full py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <JsonLd data={breadcrumbJsonLd} />
       <SectionHeader
         badge="TRANSPARENT SCOPING"
         title="ENGINEERING PACKAGES."
