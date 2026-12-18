@@ -94,7 +94,7 @@ export default async function ClientPortalPage({
           <div>
             <div className="flex items-center gap-3 mb-3">
               <Image
-                src="/logos/Compact — Symbol + Wordmark (Mono).svg"
+                src="/logos/Compact%20%E2%80%94%20Symbol%20%2B%20Wordmark%20(Mono).svg"
                 alt="OFFSCRIPT Studio"
                 width={150}
                 height={23}

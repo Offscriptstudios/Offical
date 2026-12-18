@@ -34,7 +34,7 @@ export default async function PrivatePortalLayout({
         <div className="p-5 border-b border-ivory/10 flex items-center justify-between">
           <Link href="/private" className="group block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-acid">
             <Image
-              src="/logos/Website — Horizontal (Dark).svg"
+              src="/logos/Website%20%E2%80%94%20Horizontal%20(Dark).svg"
               alt="OFFSCRIPT Studio"
               width={140}
               height={28}

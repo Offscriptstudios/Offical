@@ -56,7 +56,7 @@ export default function PrivateLoginPage() {
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <Image
-              src="/logos/Website — Horizontal (Dark).svg"
+              src="/logos/Website%20%E2%80%94%20Horizontal%20(Dark).svg"
               alt="OFFSCRIPT Studio"
               width={160}
               height={32}
