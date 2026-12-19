@@ -12,6 +12,10 @@ import {
   Layers,
   BarChart3,
   ExternalLink,
+  Target,
+  Crosshair,
+  Megaphone,
+  BookOpen,
 } from "lucide-react";
 
 interface NavItem {
@@ -30,6 +34,13 @@ const NAV_ITEMS: NavItem[] = [
   { name: "Invoices", href: "/private/invoices", icon: Receipt },
   { name: "Projects", href: "/private/projects", icon: Layers },
   { name: "Analytics", href: "/private/analytics", icon: BarChart3 },
+];
+
+const ACQUISITION_ITEMS: NavItem[] = [
+  { name: "Growth Engine", href: "/private/acquisition", icon: Target },
+  { name: "Prospects", href: "/private/acquisition/prospects", icon: Crosshair },
+  { name: "Social 30-Day", href: "/private/acquisition/social", icon: Megaphone },
+  { name: "Playbook & Partners", href: "/private/acquisition/playbook", icon: BookOpen },
 ];
 
 export default function SidebarNav() {
@@ -86,6 +97,38 @@ export default function SidebarNav() {
           </Link>
         );
       })}
+
+      <div className="pt-4 mt-4 border-t border-ivory/10">
+        <div className="text-[10px] font-mono uppercase tracking-widest text-ivory/30 px-3 py-2">
+          Client Acquisition
+        </div>
+        <div className="space-y-1.5">
+          {ACQUISITION_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              item.href === "/private/acquisition"
+                ? pathname === "/private/acquisition"
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`flex items-center justify-between px-3 py-2 text-xs font-mono rounded-sm transition-all ${
+                  isActive
+                    ? "bg-acid/10 text-acid font-semibold border-l-2 border-acid"
+                    : "text-ivory/70 hover:text-ivory hover:bg-ivory/[0.04]"
+                }`}
+              >
+                <div className="flex items-center gap-2.5">
+                  <Icon className="w-4 h-4" />
+                  <span>{item.name}</span>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
 
       <div className="pt-4 mt-4 border-t border-ivory/10">
         <div className="text-[10px] font-mono uppercase tracking-widest text-ivory/30 px-3 py-2">
