@@ -797,6 +797,233 @@ export type ClientPortalTokenInsert = {
   created_by?: string;
 };
 
+// -----------------------------------------------------------------------------
+// CLIENT ACQUISITION & GROWTH ENGINE
+// -----------------------------------------------------------------------------
+export type AcquisitionStage =
+  | "new"
+  | "audited"
+  | "contacted"
+  | "replied"
+  | "qualified"
+  | "discovery_call"
+  | "proposal_sent"
+  | "won"
+  | "lost"
+  | "opted_out";
+
+export type AcquisitionMarket = "india" | "international";
+
+export type OutreachChannel =
+  | "email"
+  | "linkedin_connect"
+  | "linkedin_followup"
+  | "instagram"
+  | "whatsapp";
+
+export type OutreachStatus = "draft" | "approved" | "sent" | "cancelled";
+
+export type SocialPlatform =
+  | "instagram"
+  | "linkedin"
+  | "facebook"
+  | "youtube_shorts"
+  | "x";
+
+export type SocialPostStatus = "planned" | "drafted" | "scheduled" | "published";
+
+export type ProspectAuditSnapshot = {
+  audited_at: string;
+  target_url: string;
+  reachable: boolean;
+  http_status: number | null;
+  https_enabled: boolean | null;
+  response_time_ms: number | null;
+  has_viewport_meta: boolean | null;
+  title: string | null;
+  meta_description: string | null;
+  h1_count: number | null;
+  has_canonical: boolean | null;
+  has_contact_form_or_link: boolean | null;
+  has_booking_link: boolean | null;
+  working_well: string[];
+  needs_improvement: string[];
+  business_opportunity: string;
+  recommended_service: string;
+  specific_recommendations: string[];
+  unavailable_metrics: string[];
+};
+
+export type AcquisitionProspectRecord = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  business_name: string;
+  website: string | null;
+  normalized_domain: string | null;
+  country: string;
+  city: string | null;
+  market: AcquisitionMarket;
+  industry: string;
+  business_size: string | null;
+  contact_person: string | null;
+  email: string | null;
+  phone: string | null;
+  linkedin_url: string | null;
+  instagram_url: string | null;
+  contact_source: string;
+  website_condition: string;
+  identified_opportunity: string;
+  suggested_service: string;
+  estimated_fit: "low" | "medium" | "high";
+  priority_score: number;
+  stage: AcquisitionStage;
+  is_agency_partner: boolean;
+  opted_out: boolean;
+  opted_out_at: string | null;
+  cadence_step: 0 | 3 | 7 | 14;
+  last_contacted_at: string | null;
+  next_follow_up_at: string | null;
+  audit_data: ProspectAuditSnapshot | null;
+  notes: string | null;
+  converted_client_id: string | null;
+  proposal_id: string | null;
+  deal_value: number | null;
+  deal_currency: string;
+};
+
+export type AcquisitionProspectInsert = {
+  id?: string;
+  created_at?: string;
+  updated_at?: string;
+  business_name: string;
+  website?: string | null;
+  normalized_domain?: string | null;
+  country: string;
+  city?: string | null;
+  market?: AcquisitionMarket;
+  industry: string;
+  business_size?: string | null;
+  contact_person?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  linkedin_url?: string | null;
+  instagram_url?: string | null;
+  contact_source: string;
+  website_condition?: string;
+  identified_opportunity: string;
+  suggested_service: string;
+  estimated_fit?: "low" | "medium" | "high";
+  priority_score?: number;
+  stage?: AcquisitionStage;
+  is_agency_partner?: boolean;
+  opted_out?: boolean;
+  opted_out_at?: string | null;
+  cadence_step?: 0 | 3 | 7 | 14;
+  last_contacted_at?: string | null;
+  next_follow_up_at?: string | null;
+  audit_data?: ProspectAuditSnapshot | null;
+  notes?: string | null;
+  converted_client_id?: string | null;
+  proposal_id?: string | null;
+  deal_value?: number | null;
+  deal_currency?: string;
+};
+
+export type AcquisitionProspectUpdate = Partial<AcquisitionProspectInsert>;
+
+export type AcquisitionOutreachRecord = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  prospect_id: string;
+  channel: OutreachChannel;
+  template_type: string;
+  cadence_day: 0 | 3 | 7 | 14;
+  subject: string | null;
+  body: string;
+  status: OutreachStatus;
+  approved_by: string | null;
+  approved_at: string | null;
+  sent_at: string | null;
+  replied_at: string | null;
+};
+
+export type AcquisitionOutreachInsert = {
+  id?: string;
+  created_at?: string;
+  updated_at?: string;
+  prospect_id: string;
+  channel: OutreachChannel;
+  template_type: string;
+  cadence_day?: 0 | 3 | 7 | 14;
+  subject?: string | null;
+  body: string;
+  status?: OutreachStatus;
+  approved_by?: string | null;
+  approved_at?: string | null;
+  sent_at?: string | null;
+  replied_at?: string | null;
+};
+
+export type AcquisitionOutreachUpdate = Partial<AcquisitionOutreachInsert>;
+
+export type AcquisitionSocialPostRecord = {
+  id: string;
+  created_at: string;
+  updated_at: string;
+  day_number: number;
+  scheduled_date: string | null;
+  platform: SocialPlatform;
+  category: string;
+  topic: string;
+  hook: string;
+  caption: string;
+  creative_direction: string;
+  cta: string;
+  hashtags: string;
+  status: SocialPostStatus;
+  repurposed_from_id: string | null;
+};
+
+export type AcquisitionSocialPostInsert = {
+  id?: string;
+  created_at?: string;
+  updated_at?: string;
+  day_number: number;
+  scheduled_date?: string | null;
+  platform: SocialPlatform;
+  category: string;
+  topic: string;
+  hook: string;
+  caption: string;
+  creative_direction: string;
+  cta: string;
+  hashtags: string;
+  status?: SocialPostStatus;
+  repurposed_from_id?: string | null;
+};
+
+export type AcquisitionSocialPostUpdate = Partial<AcquisitionSocialPostInsert>;
+
+export type AcquisitionActivityRecord = {
+  id: string;
+  created_at: string;
+  prospect_id: string | null;
+  event_type: string;
+  description: string;
+  metadata: Record<string, unknown>;
+};
+
+export type AcquisitionActivityInsert = {
+  id?: string;
+  created_at?: string;
+  prospect_id?: string | null;
+  event_type: string;
+  description: string;
+  metadata?: Record<string, unknown>;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -1069,6 +1296,37 @@ export type Database = {
             referencedColumns: ["id"];
           }
         ];
+      };
+      acquisition_prospects: {
+        Row: AcquisitionProspectRecord;
+        Insert: AcquisitionProspectInsert;
+        Update: AcquisitionProspectUpdate;
+        Relationships: [];
+      };
+      acquisition_outreach: {
+        Row: AcquisitionOutreachRecord;
+        Insert: AcquisitionOutreachInsert;
+        Update: AcquisitionOutreachUpdate;
+        Relationships: [
+          {
+            foreignKeyName: "acquisition_outreach_prospect_id_fkey";
+            columns: ["prospect_id"];
+            referencedRelation: "acquisition_prospects";
+            referencedColumns: ["id"];
+          }
+        ];
+      };
+      acquisition_social_posts: {
+        Row: AcquisitionSocialPostRecord;
+        Insert: AcquisitionSocialPostInsert;
+        Update: AcquisitionSocialPostUpdate;
+        Relationships: [];
+      };
+      acquisition_activities: {
+        Row: AcquisitionActivityRecord;
+        Insert: AcquisitionActivityInsert;
+        Update: Partial<AcquisitionActivityInsert>;
+        Relationships: [];
       };
     };
     Views: { [_ in never]: never };
